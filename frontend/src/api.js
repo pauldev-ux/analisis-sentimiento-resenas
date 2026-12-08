@@ -38,3 +38,15 @@ export function obtenerRestaurantes(buscar = '', distrito = '') {
 }
 export const obtenerDistritos = () => fetch('/api/restaurantes/distritos').then(procesar)
 export const obtenerRestaurante = (id) => fetch(`/api/restaurantes/${id}`).then(procesar)
+
+// Agente: chat, decisión humana sobre el borrador y registro de una ejecución
+function enviarJson(ruta, cuerpo) {
+  return fetch(`/api${ruta}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cuerpo),
+  }).then(procesar)
+}
+export const enviarAlAgente = (mensaje, historial = []) => enviarJson('/agente', { mensaje, historial })
+export const decidir = (id, accion, texto = null) => enviarJson('/agente/decision', { id, accion, texto })
+export const obtenerRegistro = (id) => fetch(`/api/agente/registro/${encodeURIComponent(id)}`).then(procesar)

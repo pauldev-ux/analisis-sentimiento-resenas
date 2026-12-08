@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { obtenerEstado } from './api'
+import Asistente from './components/Asistente'
 import AnalisisTexto from './components/AnalisisTexto'
 import AnalisisArchivo from './components/AnalisisArchivo'
 import Restaurantes from './components/Restaurantes'
@@ -7,6 +8,7 @@ import Metricas from './components/Metricas'
 
 // Pestañas de la aplicación
 const PESTANAS = [
+  { id: 'asistente', nombre: 'Asistente', componente: Asistente },
   { id: 'restaurantes', nombre: 'Restaurantes', componente: Restaurantes },
   { id: 'texto', nombre: 'Analizar reseña', componente: AnalisisTexto },
   { id: 'archivo', nombre: 'Subir archivo', componente: AnalisisArchivo },
@@ -14,7 +16,7 @@ const PESTANAS = [
 ]
 
 export default function App() {
-  const [activa, setActiva] = useState('texto')
+  const [activa, setActiva] = useState('asistente')
   const [estado, setEstado] = useState(null)
 
   // Al abrir la app, consulta /health para saber si la API responde y qué modelo usa
