@@ -69,6 +69,16 @@ cd frontend
 npm run dev
 ```
 
+## Asistente de reseñas (agente de IA)
+
+Proyecto final individual de Paul Moreno. Versión base: tag `entrega-final` (primer parcial, trabajo grupal), commit `ac38de8c8fb56eaee7e802db3961102a2e9a7583`. Los commits posteriores a ese tag corresponden al agente.
+
+Informe técnico (caso de uso, diagrama, patrones, límites y matriz de pruebas): [docs/informe_agente.md](docs/informe_agente.md).
+
+Agente para dueños de restaurantes (pestaña **Asistente** del frontend o `POST /agente`): propone respuestas a reseñas usando el modelo del primer parcial, con aprobación humana, y resume cómo perciben los clientes un restaurante. Usa Gemini y los patrones Router y especialistas, Tool use y Human in the loop.
+
+Configuración: copia `.env.example` a `.env` y completa `GEMINI_API_KEY` (el resto tiene valores por defecto). Cada ejecución se registra en `logs/agente.jsonl`.
+
 ## Pruebas
 
 ```bash
@@ -103,6 +113,9 @@ Al final imprime una tabla con OK/FALLO por caso. Gemini puede tardar o estar sa
 | GET | `/restaurantes` | Restaurantes con el sentimiento de sus reseñas (filtros `buscar` y `distrito`) |
 | GET | `/restaurantes/distritos` | Distritos disponibles |
 | GET | `/restaurantes/{id}` | Detalle de un restaurante con sus reseñas |
+| POST | `/agente` | Asistente: mensaje (+ historial opcional) → ruta, respuesta y eventos |
+| POST | `/agente/decision` | Aprobar, editar o rechazar un borrador pendiente |
+| GET | `/agente/registro/{id}` | Ejecución registrada con sus eventos y la decisión |
 
 ## Estructura
 ```
