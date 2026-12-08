@@ -1,0 +1,38 @@
+{
+  "caso": 3,
+  "escenario": "Entrada incompleta resuelta en dos turnos (con historial)",
+  "entrada": "1) Ayúdame a responder una reseña  2) La comida está muy mal, la atención es buena pero no sé si volveré",
+  "esperado": "turno 1 falta_info; turno 2 responder_resena con esa reseña",
+  "observado": {
+    "turno_1": {
+      "ruta": "falta_info",
+      "respuesta": "Para ayudarte necesito el texto de la reseña. ¿Me lo puedes enviar?",
+      "herramientas": [],
+      "clase": null,
+      "estado": null,
+      "errores": []
+    },
+    "turno_2": {
+      "ruta": "responder_resena",
+      "respuesta": "Clasifiqué la reseña como negativo (95%). Borrador de respuesta (pendiente de tu aprobación):\n\nLamentamos mucho que la comida no haya sido de tu agrado. Nos alegra saber que la atención fue buena, pero nos duele que te vayas con esa impresión. Para compensarlo, nos gustaría invitarte a conversar directamente con nosotros en tu próxima visita para revisar qué sucedió con la preparación y asegurarnos de ofrecerte una experiencia excelente. ¡Esperamos verte pronto!",
+      "herramientas": [
+        {
+          "nombre": "clasificar_resena",
+          "argumentos": {
+            "texto": "La comida está muy mal, la atención es buena pero no sé si volveré"
+          },
+          "ok": true
+        }
+      ],
+      "clase": "negativo",
+      "estado": "pendiente_aprobacion",
+      "errores": []
+    }
+  },
+  "resultado": "OK",
+  "problemas": [],
+  "id_registro": [
+    "22831167-20a8-42ab-a69e-44646ed7bf52",
+    "b290f971-e8f8-40e2-a874-20a87b4a8694"
+  ]
+}

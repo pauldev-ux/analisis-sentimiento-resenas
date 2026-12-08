@@ -1,0 +1,25 @@
+{
+  "caso": 1,
+  "escenario": "Entrada válida procesada con el modelo",
+  "entrada": "Responde esta reseña: el pollo llegó frío y tardaron una hora",
+  "esperado": "ruta responder_resena, clase negativo, borrador pendiente_aprobacion",
+  "observado": {
+    "ruta": "responder_resena",
+    "respuesta": "Clasifiqué la reseña como negativo (76%). Borrador de respuesta (pendiente de tu aprobación):\n\nLamentamos mucho que tu pedido haya llegado frío y con demora. Te pedimos una sincera disculpa por este inconveniente. Para solucionarlo, por favor contáctanos directamente por mensaje privado y así coordinar una reposición de tu comida. Queremos asegurarnos de brindarte la calidad que mereces.",
+    "herramientas": [
+      {
+        "nombre": "clasificar_resena",
+        "argumentos": {
+          "texto": "el pollo llegó frío y tardaron una hora"
+        },
+        "ok": true
+      }
+    ],
+    "clase": "negativo",
+    "estado": "pendiente_aprobacion",
+    "errores": []
+  },
+  "resultado": "OK",
+  "problemas": [],
+  "id_registro": "0085fcb3-bef7-4295-8b30-5ef43808a6ac"
+}

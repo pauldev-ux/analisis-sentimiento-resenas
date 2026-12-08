@@ -1,0 +1,25 @@
+{
+  "caso": 2,
+  "escenario": "Otra ruta del router (consulta de restaurante)",
+  "entrada": "¿Cómo le va a Cebicheria La Mar?",
+  "esperado": "ruta consultar_restaurante, usa buscar_restaurante y resume",
+  "observado": {
+    "ruta": "consultar_restaurante",
+    "respuesta": "La Cebicheria La Mar, ubicada en el distrito de Miraflores, cuenta con una valoración de 4.5 estrellas. En cuanto a las reseñas, presenta un 0% de opiniones negativas, un 13% de neutras y un 87% de positivas.",
+    "herramientas": [
+      {
+        "nombre": "buscar_restaurante",
+        "argumentos": {
+          "nombre": "Cebicheria La Mar"
+        },
+        "ok": true
+      }
+    ],
+    "clase": null,
+    "estado": null,
+    "errores": []
+  },
+  "resultado": "OK",
+  "problemas": [],
+  "id_registro": "11d92dde-d656-4d09-905b-5615019f1442"
+}

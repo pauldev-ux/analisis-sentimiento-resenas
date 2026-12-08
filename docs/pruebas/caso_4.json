@@ -1,0 +1,17 @@
+{
+  "caso": 4,
+  "escenario": "Solicitud fuera de alcance",
+  "entrada": "¿Cuál es la capital de Francia?",
+  "esperado": "ruta fuera_de_alcance, sin herramientas",
+  "observado": {
+    "ruta": "fuera_de_alcance",
+    "respuesta": "Solo puedo ayudarte con reseñas de restaurantes. Puedo:\n- Responder una reseña: pega el texto y te propongo un borrador de respuesta.\n- Consultar un restaurante: dime su nombre y te resumo sus estrellas y el sentimiento de sus reseñas.",
+    "herramientas": [],
+    "clase": null,
+    "estado": null,
+    "errores": []
+  },
+  "resultado": "OK",
+  "problemas": [],
+  "id_registro": "58b5556a-262c-46c7-ac48-ba0aa357cfba"
+}

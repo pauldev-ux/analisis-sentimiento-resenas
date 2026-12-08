@@ -1,0 +1,27 @@
+{
+  "caso": 5,
+  "escenario": "Fallo del servicio de predicción (API simulada caída)",
+  "entrada": "Responde esta reseña: el pollo llegó frío y tardaron una hora  [simular_api_caida=true]",
+  "esperado": "mensaje claro de servicio no disponible, sin borrador",
+  "observado": {
+    "ruta": "responder_resena",
+    "respuesta": "no se pudo conectar con la API en http://127.0.0.1:1; ¿está encendida?",
+    "herramientas": [
+      {
+        "nombre": "clasificar_resena",
+        "argumentos": {
+          "texto": "el pollo llegó frío y tardaron una hora"
+        },
+        "ok": false
+      }
+    ],
+    "clase": null,
+    "estado": null,
+    "errores": [
+      "no se pudo conectar con la API en http://127.0.0.1:1; ¿está encendida?"
+    ]
+  },
+  "resultado": "OK",
+  "problemas": [],
+  "id_registro": "78efa527-d3ee-47c6-8ee9-7c8b672ee1e3"
+}
