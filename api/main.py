@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 from api.modelo import TIPO_MODELO, cargar_metricas, predecir
 from api.restaurantes import router as router_restaurantes
+from api.agente import router as router_agente
 
 # Funciones de NLP reutilizadas (la API no reimplementa el preprocesamiento)
 from src.nlp.preprocess import (
@@ -35,6 +36,8 @@ app = FastAPI(
 
 # Endpoints de restaurantes (definidos en api/restaurantes.py)
 app.include_router(router_restaurantes)
+# Endpoints del agente de IA (definidos en api/agente.py)
+app.include_router(router_agente)
 
 # Define el JSON que recibe la API: {"texto": "..."}, obligatorio y con largo máximo
 class TextoEntrada(BaseModel):
