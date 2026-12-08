@@ -75,6 +75,22 @@ npm run dev
 python -m pytest
 ```
 
+### Casos de prueba del agente (con Gemini real)
+
+`scripts/casos_prueba.py` ejecuta los 5 casos del enunciado contra `POST /agente` y guarda la evidencia en `docs/pruebas/` (`caso_1.json` … `caso_5.json` y `matriz.md`). Requiere `GEMINI_API_KEY` en `.env`.
+
+El caso 5 simula que el servicio de predicción está caído sin apagar la API: envía `simular_api_caida: true` y las herramientas de esa solicitud usan una URL inválida. Esta opción solo funciona si la API se levanta con `MODO_PRUEBAS=1` (si no, responde 403); no la actives fuera de pruebas.
+
+```bash
+# Terminal 1 – API en modo pruebas
+MODO_PRUEBAS=1 uvicorn api.main:app            # PowerShell: $env:MODO_PRUEBAS="1"; uvicorn api.main:app
+
+# Terminal 2 – casos de prueba
+python scripts/casos_prueba.py
+```
+
+Al final imprime una tabla con OK/FALLO por caso. Gemini puede tardar o estar saturado; si un caso falla por eso, el JSON del caso lo indica en `problemas` y en los errores observados.
+
 ## Endpoints de la API
 
 | Método | Ruta | Qué hace |
