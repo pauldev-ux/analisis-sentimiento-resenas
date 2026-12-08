@@ -13,3 +13,7 @@ __pycache__/
 # Frontend
 node_modules/
 dist/
+
+# Agente: secretos y registros
+.env
+logs/
